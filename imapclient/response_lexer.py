@@ -73,45 +73,6 @@ class Lexer(object):
         token.append(end_char)
         return token
 
-    def read_token_stream(self, stream_i):
-        whitespace = WHITESPACE
-        wordchars = NON_SPECIALS
-        read_until = self.read_until
-
-        while True:
-            # Whitespace
-            for nextchar in stream_i:
-                if nextchar not in whitespace:
-                    stream_i.push(nextchar)
-                    break    # done skipping over the whitespace
-
-            # Non-whitespace
-            token = bytearray()
-            for nextchar in stream_i:
-                if nextchar in wordchars:
-                    token.append(nextchar)
-                elif nextchar == OPEN_SQUARE:
-                    token.append(nextchar)
-                    token.extend(read_until(stream_i, CLOSE_SQUARE, escape=False))
-                else:
-                    if nextchar in whitespace:
-                        yield token
-                    elif nextchar == DOUBLE_QUOTE:
-                        assert not token
-                        token.append(nextchar)
-                        token.extend(read_until(stream_i, nextchar))
-                        yield token
-                    else:
-                        # Other punctuation, eg. "(". This ends the current token.
-                        if token:
-                            yield token
-                        yield bytearray([nextchar])
-                    break
-            else:
-                if token:
-                    yield token
-                break
-
     def __iter__(self):
         for source in self.sources:
             self.current_source = source

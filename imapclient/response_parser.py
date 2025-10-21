@@ -106,53 +106,8 @@ def parse_fetch_response(text, normalise_times=True, uid_is_key=True):
     Returns a dictionary, keyed by message ID. Each value a dictionary
     keyed by FETCH field type (eg."RFC822").
     """
-    if text == [None]:
-        return {}
-    response = gen_parsed_response(text)
-
-    parsed_response = defaultdict(dict)
-    while True:
-        try:
-            msg_id = seq = _int_or_error(six.next(response),
-                                         'invalid message ID')
-        except StopIteration:
-            break
-
-        try:
-            msg_response = six.next(response)
-        except StopIteration:
-            raise ParseError('unexpected EOF')
-
-        if not isinstance(msg_response, tuple):
-            raise ParseError('bad response type: %s' % repr(msg_response))
-        if len(msg_response) % 2:
-            raise ParseError('uneven number of response items: %s' % repr(msg_response))
-
-        # always return the sequence of the message, so it is available
-        # even if we return keyed by UID.
-        msg_data = {b'SEQ': seq}
-        for i in xrange(0, len(msg_response), 2):
-            word = msg_response[i].upper()
-            value = msg_response[i + 1]
-
-            if word == b'UID':
-                uid = _int_or_error(value, 'invalid UID')
-                if uid_is_key:
-                    msg_id = uid
-                else:
-                    msg_data[word] = uid
-            elif word == b'INTERNALDATE':
-                msg_data[word] = _convert_INTERNALDATE(value, normalise_times)
-            elif word == b'ENVELOPE':
-                msg_data[word] = _convert_ENVELOPE(value, normalise_times)
-            elif word in (b'BODY', b'BODYSTRUCTURE'):
-                msg_data[word] = BodyData.create(value)
-            else:
-                msg_data[word] = value
-
-        parsed_response[msg_id].update(msg_data)
-
-    return parsed_response
+    """TODO: Implement this function"""
+    pass
 
 
 def _int_or_error(value, error_text):
