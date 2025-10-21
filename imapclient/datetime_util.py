@@ -32,8 +32,6 @@ def parse_to_datetime(timestamp, normalise=True):
         tz = FixedOffset(tz_offset_seconds / 60)
 
     dt = datetime(*time_tuple[:6], tzinfo=tz)
-    if normalise and tz:
-        dt = datetime_to_native(dt)
 
     return dt
 
