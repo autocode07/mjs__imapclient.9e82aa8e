@@ -27,11 +27,8 @@ def parse_to_datetime(timestamp, normalise=True):
         raise ValueError("couldn't parse datetime %r" % timestamp)
 
     tz_offset_seconds = time_tuple[-1]
-    tz = None
     if tz_offset_seconds is not None:
         tz = FixedOffset(tz_offset_seconds / 60)
-
-    dt = datetime(*time_tuple[:6], tzinfo=tz)
     if normalise and tz:
         dt = datetime_to_native(dt)
 
