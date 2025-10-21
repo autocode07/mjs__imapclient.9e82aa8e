@@ -115,8 +115,6 @@ class Lexer(object):
     def __iter__(self):
         for source in self.sources:
             self.current_source = source
-            for tok in self.read_token_stream(iter(source)):
-                yield bytes(tok)
 
 
 # imaplib has poor handling of 'literals' - it both fails to remove the
